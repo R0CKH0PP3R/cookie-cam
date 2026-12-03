@@ -13,7 +13,7 @@ A small local-network camera and motion-photo gallery for Raspberry Pi OS Trixie
 - systemd startup service.
 
 ## Requirements
-Raspberry Pi 3B+ or later, Raspberry Pi OS Trixie, CSI camera module.
+Raspberry Pi 3B+ or later, Raspberry Pi OS Trixie, CSI camera module 3.
 
 ## Install OS packages
 ```bash
@@ -28,7 +28,7 @@ Do not install Picamera2 using pip; use the Raspberry Pi OS package so it matche
 rpicam-hello --list-cameras
 rpicam-still -o ~/test.jpg
 ```
-For a Camera Module 2, the sensor will commonly be shown as `imx219`. The sensor name may differ on newer production batches.
+For a Camera Module 3, the sensor is commonly shown as `imx708` but may differ between production batches.
 
 ## Install the application
 Extract the archive, open a terminal in the `cookie-cam` directory, then run:
@@ -60,7 +60,7 @@ sudo systemctl stop cookie-cam
 ## Configuration
 Use the web page to set camera rotation, autofocus/manual lens position, digital zoom (0–50%), motion sensitivity (1–100), and photo retention (1–365 days). Settings are stored in `/opt/cookie-cam/settings.json`. The camera captures at 1920×1080, then crops/resizes to 1280×720. The motion-analysis image receives the same crop and rotation as the visible feed.
 
-Sensitivity 1 is least sensitive; 100 is most sensitive. Start around 60 and adjust after observing the enclosure for a while.
+Sensitivity 1 is least sensitive; 100 is most sensitive. Start around 60 and adjust after observing the enclosure for a while. Note that autofocus can trigger motion detection at high levels, so you may need to set focus manually if high sensitivity is required.
 
 ## Important notes
 - This is no login. Anyone who can reach the Pi on your home LAN can view the feed and photos. Keep it on a trusted network; do not port-forward port 5000 to the internet.
