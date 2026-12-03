@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cookie Cam</title><link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header><div class="brand">🐹 Cookie Cam</div><nav><a class="active" href="/">Live</a><a href="/gallery">Photo gallery</a></nav></header>
+<main>
+  <section class="hero"><div><h1>Welcome to the hamster house!</h1><p>Keep an eye on what your furry friend is up to.</p></div><span id="status" class="pill">Connecting…</span></section>
+  <section class="panel">
+    <div class="section-title"><h2>Live camera</h2><span>1280 × 720</span></div>
+    <div class="video-wrap"><img src="/video_feed" alt="Live hamster camera stream"></div>
+    <div class="actions"><button id="snapshot">📸 Take a photo</button><a class="button secondary" href="/gallery">Open photo gallery →</a></div>
+  </section>
+  <section class="panel settings-panel">
+    <details class="settings-details">
+      <summary class="section-title"><h2>Camera settings</h2><span>Expand / collapse</span></summary>
+      <p class="hint settings-intro">Changes are applied when you select <i>save settings</i> below.</p>
+    <label for="rotation">Camera rotation</label>
+    <select id="rotation">
+      <option value="0">0° — Normal</option>
+      <option value="90">90° — Clockwise</option>
+      <option value="180">180° — Upside down</option>
+      <option value="270">270° — Counter-clockwise</option>
+    </select>
+    <p class="hint">Applies to the live feed and newly saved photos.</p>
+    <div class="settings-divider"></div>
+    <div class="section-title subsection-title"><h3>Focus</h3></div>
+    <label class="switch-row"><span>Continuous autofocus</span><input id="autofocus" type="checkbox" checked></label>
+    <p class="hint">When enabled, the camera continually adjusts focus. Turn it off to use a fixed manual focus position.</p>
+    <div id="manual-focus-controls" hidden>
+      <label for="lens-position">Manual lens position <strong id="lens-position-value">2.0</strong></label>
+      <input id="lens-position" type="range" min="0" max="10" step="0.1" value="2.0">
+      <div class="range-labels"><span>0.0 — Infinity</span><span>10.0 — 10 cm</span></div>
+      <p class="hint">Adjust until Cookie is sharp. The best value depends on the distance from the camera to the enclosure.</p>
+    </div>
+    <div class="settings-divider"></div>
+    <div class="section-title subsection-title"><h3>Digital zoom</h3><span id="zoom-value">0%</span></div>
+    <label for="zoom">Zoom level</label>
+    <input id="zoom" type="range" min="0" max="50" step="1" value="0">
+    <div class="range-labels"><span>Wide (0%)</span><span>Zoomed in (50%)</span></div>
+    <p class="hint">The live feed and saved photos remain 1280 × 720. Zoom crops the centre of the image.</p>
+    <div class="settings-divider"></div>
+    <div class="section-title subsection-title"><h3>Motion detection</h3><span id="motion-state">Enabled</span></div>
+    <label class="switch-row"><span>Detect movement and save photos?</span><input id="motion-enabled" type="checkbox" checked></label>
+    <label for="sensitivity">Sensitivity <strong id="sensitivity-value">100</strong></label>
+    <input id="sensitivity" type="range" min="1" max="100" value="100">
+    <div class="range-labels"><span>Less sensitive</span><span>More sensitive</span></div>
+    <p class="hint">Higher sensitivity detects smaller movements. If it triggers constantly, reduce it.</p>
+    <div class="settings-divider"></div>
+    <label for="retention">Keep photos for</label>
+    <div class="inline-control"><input id="retention" type="number" min="1" max="365" value="14"><span>days</span></div>
+    <div class="settings-save">
+      <button id="save-settings">Save settings</button>
+      <p id="settings-message" class="hint" role="status"></p>
+    </div>
+    </details>
+  </section>
+  <section class="panel"><div class="section-title"><h2>Camera status</h2><span id="motion-score">Motion: —</span></div><p id="last-motion" class="hint">Waiting for camera…</p></section>
+</main>
+<footer>Cookie Cam · Private home network</footer>
+<script src="/static/app.js"></script>
+</body></html>

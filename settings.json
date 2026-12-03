@@ -1,0 +1,11 @@
+{
+  "sensitivity": 100,
+  "rotation": 180,
+  "autofocus": false,
+  "lens_position": 2.0,
+  "zoom": 0,
+  "retention_days": 14,
+  "motion_enabled": true,
+  "cooldown_seconds": 10,
+  "min_motion_frames": 2
+}

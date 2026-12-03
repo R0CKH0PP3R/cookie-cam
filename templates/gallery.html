@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cookie Cam – Gallery</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<header><div class="brand">🐹 Cookie Cam</div><nav><a href="/">Live</a><a class="active" href="/gallery">Photo gallery</a></nav></header>
+<main><section class="hero"><div><h1>Cookie moments</h1><p>Photos captured when Cookie moved, newest first.</p></div><a class="button" href="/">← Back to live view</a></section>
+<div id="photo-count" class="hint">Loading photos…</div><section id="gallery" class="gallery"></section></main>
+<div id="viewer" class="viewer" hidden>
+  <button id="close-viewer" aria-label="Close">✕</button>
+  <button id="previous-photo" class="viewer-nav previous" aria-label="Previous photo">‹</button>
+  <img id="viewer-image" alt="Hamster photo">
+  <button id="next-photo" class="viewer-nav next" aria-label="Next photo">›</button>
+  <p id="viewer-caption"></p>
+</div>
+<footer>Cookie Cam · Private home network</footer><script src="/static/gallery.js"></script>
+</body></html>

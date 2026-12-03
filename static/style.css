@@ -1,0 +1,42 @@
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#25332c;background:#f4f6f1}
+*{box-sizing:border-box}body{margin:0}header{background:#263c32;color:#fff;padding:14px max(18px,calc((100% - 1050px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-size:1.25rem;font-weight:750}nav{display:flex;gap:8px}nav a{color:#dce9df;text-decoration:none;padding:8px 12px;border-radius:9px}nav a.active,nav a:hover{background:#405b4a;color:#fff}
+main{max-width:1050px;margin:26px auto;padding:0 18px}.hero{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+h1{font-size:clamp(1.7rem,4vw,2.4rem);margin:0 0 5px}h2{font-size:1.15rem;margin:0}p{margin:0}.hero p,.hint{color:#69766d}.panel{background:#fff;border:1px solid #e1e7df;border-radius:17px;padding:20px;margin:16px 0;box-shadow:0 3px 14px #25332c0a}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.section-title span{font-size:.85rem;color:#718077}
+.video-wrap{background:#17231c;border-radius:12px;overflow:hidden;line-height:0}.video-wrap img{width:100%;height:auto;display:block;min-height:180px;object-fit:contain}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}button,.button{border:0;border-radius:10px;padding:11px 15px;background:#315b43;color:white;font:inherit;font-weight:650;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button:hover,.button:hover{filter:brightness(1.08)}button.secondary,.button.secondary{background:#e8eee8;color:#294233}
+.pill{background:#e5f4e8;color:#24643b;padding:7px 12px;border-radius:99px;font-size:.85rem;font-weight:700}
+label{display:block;font-weight:650;margin:15px 0 7px}.switch-row{display:flex;justify-content:space-between;align-items:center;gap:12px}.switch-row input{width:22px;height:22px;accent-color:#315b43}
+input[type=range]{width:100%;accent-color:#315b43}.range-labels{display:flex;justify-content:space-between;color:#77847a;font-size:.8rem}
+.inline-control{display:flex;align-items:center;gap:10px}select{padding:9px 12px;border:1px solid #ccd6cc;border-radius:8px;font:inherit;background:#fff;color:inherit;max-width:100%}.inline-control input{width:90px;padding:9px;border:1px solid #ccd6cc;border-radius:8px;font:inherit}
+.hint{font-size:.9rem;margin-top:8px}.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-top:14px}
+.photo{background:white;border:1px solid #e1e7df;border-radius:13px;overflow:hidden;cursor:pointer}.photo img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.photo div{padding:10px;font-size:.86rem;color:#526158}
+.viewer{position:fixed;inset:0;background:#101813f2;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;z-index:5}.viewer[hidden]{display:none}.viewer img{max-width:95vw;max-height:82vh;object-fit:contain}.viewer p{color:white;margin-top:12px}.viewer button{position:absolute;background:#ffffff25}
+.viewer #close-viewer{right:20px;top:20px}
+.viewer .viewer-nav{top:50%;transform:translateY(-50%);font-size:2rem;padding:10px 17px;background:#ffffff30}
+.viewer .viewer-nav:disabled{opacity:.25;cursor:default}
+.viewer .viewer-nav.previous{left:18px}
+.viewer .viewer-nav.next{right:18px}
+@media(max-width:600px){.viewer{padding:12px}.viewer .viewer-nav{font-size:1.5rem;padding:8px 12px}.viewer .viewer-nav.previous{left:6px}.viewer .viewer-nav.next{right:6px}}
+footer{text-align:center;color:#839087;font-size:.8rem;padding:25px}
+@media(max-width:600px){main{margin:18px auto}.panel{padding:15px}.hero{align-items:flex-start}.inline-control{flex-wrap:wrap}}
+
+/* Settings are visually distinct from immediate camera actions. */
+.settings-intro{margin-top:-5px;margin-bottom:12px}
+.settings-panel select{min-width:220px}
+.settings-divider{height:1px;background:#e5ebe4;margin:22px 0 18px}
+.subsection-title{margin-bottom:8px}
+.subsection-title h3{font-size:1rem;margin:0}
+.settings-save{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px solid #e5ebe4}
+.settings-save button{background:#315b43}
+.settings-save .hint{margin:0}
+
+/* Collapsible camera settings; closed by default. */
+.settings-details > summary{list-style:none;cursor:pointer}
+.settings-details > summary::-webkit-details-marker{display:none}
+.settings-details > summary::after{content:"＋";font-size:1.1rem;color:#718077;margin-left:12px}
+.settings-details[open] > summary::after{content:"−"}
+.settings-details > summary h2{margin:0}
+.settings-details > summary span{margin-left:auto}
