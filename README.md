@@ -1,6 +1,8 @@
-# Hamster (Cookie) Cam
+# Cookie-cam
 
-A small local-network camera and motion-photo gallery for Raspberry Pi OS Trixie.
+A small local-network web-cam and motion-photo gallery for Raspberry Pi OS Trixie.
+
+![Screenshots.](cookiecam.png)
 
 ## Features
 - Picamera2 live stream and saved photos at 1280x720 using MJPEG.
