@@ -1,6 +1,6 @@
 # Cookie-cam
 
-A small local-network web-cam and motion-photo gallery for Raspberry Pi OS Trixie.
+A small local-network web-cam and motion-detected photo gallery for Raspberry Pi OS Trixie.
 
 ![Screenshots.](cookiecam.png)
 
