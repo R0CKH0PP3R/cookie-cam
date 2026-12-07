@@ -223,7 +223,7 @@ class CameraService:
                 photo, settings.get("zoom", 0), self.OUTPUT_SIZE
             )
             photo = self._rotate(photo, int(settings.get("rotation", 0)))
-            if not cv2.imwrite(str(path), photo, [cv2.IMWRITE_JPEG_QUALITY, 95]):
+            if not cv2.imwrite(str(path), photo, [cv2.IMWRITE_JPEG_QUALITY, 90]):
                 raise RuntimeError("Could not write processed photo")
             self.last_snapshot = filename
         except Exception as exc:
